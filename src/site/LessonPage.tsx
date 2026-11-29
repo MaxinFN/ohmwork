@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Page } from "@/components/ui/page"
 import { StateView } from "@/components/ui/state"
+import { startLogin, useAuth } from "@/auth/store"
 import { LESSONS, chapterPath, findLesson, lessonPath, type Level } from "@/curriculum/curriculum"
 import { setLessonDone, useProgress } from "@/curriculum/progress"
 import { TocContext, mdxComponents } from "@/mdx/components"
@@ -56,6 +57,7 @@ export function LessonPage() {
   const { chapterId, lessonSlug } = useParams()
   const navigate = useNavigate()
   const progress = useProgress()
+  const auth = useAuth()
   const ref = findLesson(chapterId, lessonSlug)
   const [toc, setToc] = React.useState<TocItem[]>([])
   const tocApi = React.useMemo(
@@ -143,35 +145,61 @@ export function LessonPage() {
           <StateView kind="empty" title="这节课还在编写中" description={lesson.summary} />
         )}
 
-        <footer className="mt-12 flex max-w-[680px] flex-wrap items-center gap-2 border-t pt-6">
-          {done ? (
-            <Button variant="ghost" onClick={() => setLessonDone(key, false)}>
-              标记为未学
-            </Button>
-          ) : (
-            <Button variant="primary" onClick={() => setLessonDone(key, true)}>
-              <Check />
-              完成本课
-            </Button>
-          )}
-          <div className="ml-auto flex flex-wrap items-center gap-2">
-            {prev && (
-              <Button asChild variant="ghost">
-                <Link to={lessonPath(prev.key)}>
-                  <ArrowLeft />
-                  上一课
-                </Link>
-              </Button>
+        {/*
+          Phone: two rows, each pushed to both edges, so every target sits under a thumb:
+            登录后可以保存学习进度 ………… 完成本课
+            ← 上一课 ………………… 下一课：… →
+          From sm up the row wrappers dissolve (display: contents) into one row as before: 完成本课 on the left,
+          上一课 / 下一课 on the right, the sign-in line on its own line underneath.
+        */}
+        <footer className="mt-12 flex max-w-[680px] flex-col gap-3 border-t pt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-5">
+          <div className="flex items-center gap-3 sm:contents">
+            {/* guests only: one quiet line, nothing pops up; signing in is the reader's call */}
+            {auth.status === "guest" && (
+              <p className="min-w-0 text-small text-muted-foreground sm:order-last sm:basis-full">
+                <button
+                  type="button"
+                  onClick={() => void startLogin()}
+                  className="text-foreground underline decoration-input underline-offset-4 transition-colors duration-(--duration-fast) hover:decoration-foreground"
+                >
+                  登录
+                </button>
+                后可以保存学习进度
+              </p>
             )}
-            {next && (
-              <Button asChild variant={done ? "primary" : "secondary"}>
-                <Link to={lessonPath(next.key)}>
-                  下一课：{next.lesson.title}
-                  <ArrowRight />
-                </Link>
+            {done ? (
+              // max-sm:-mr-3: on a phone a borderless button's text lines up with the edge, not its padding
+              <Button variant="ghost" className="ml-auto max-sm:-mr-3 sm:order-1 sm:ml-0 sm:mr-auto" onClick={() => setLessonDone(key, false)}>
+                标记为未学
+              </Button>
+            ) : (
+              <Button variant="primary" className="ml-auto sm:order-1 sm:ml-0 sm:mr-auto" onClick={() => setLessonDone(key, true)}>
+                <Check />
+                完成本课
               </Button>
             )}
           </div>
+          {(prev || next) && (
+            <div className="flex items-center gap-2 sm:contents">
+              {prev && (
+                <Button asChild variant="ghost" className="max-sm:-ml-3 sm:order-2">
+                  <Link to={lessonPath(prev.key)}>
+                    <ArrowLeft />
+                    上一课
+                  </Link>
+                </Button>
+              )}
+              {next && (
+                // may shrink on a phone: a long title ends in "…" instead of pushing the row off screen
+                <Button asChild variant={done ? "primary" : "secondary"} className="ml-auto min-w-0 shrink sm:order-3 sm:ml-0">
+                  <Link to={lessonPath(next.key)}>
+                    <span className="truncate">下一课：{next.lesson.title}</span>
+                    <ArrowRight />
+                  </Link>
+                </Button>
+              )}
+            </div>
+          )}
         </footer>
       </Page>
 
