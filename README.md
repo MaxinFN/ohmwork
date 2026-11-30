@@ -4,7 +4,7 @@
 
 ![Ohmwork 首页：拖动电压滑块，电路里的电流数值、欧姆定律算式和伏安特性曲线同时变化](docs/images/home-desktop.png)
 
-**在线体验：<https://ohmwork.linjiejim.com>** · [课程内容](#内容) · [自己加一节课](#加一节课)
+**在线体验：<https://ohmwork.linjiejim.com>** · [课程内容](#内容) · [自己加一节课](#加一节课) · [English](README.en.md)
 
 ## 为什么做这个
 
@@ -88,7 +88,7 @@ node scripts/pr-assets.mjs 5 login.png account.png   # 5 是 PR 号；还没开 
 4. **无线与设计实战**：射频与无线、读懂原理图、电路与 PCB 设计
 5. **拆板子**：拿公开原理图的开源开发板（Arduino Uno、Raspberry Pi Pico、ESP32-DevKitC），按功能一块一块拆开读：先猜，再一步步读图，再动手试，最后到官方原理图上找到它
 
-英文版在 `/en/` 下逐步补齐，补完之前不对外发布（见 `docs/AUTHORING.md` 的「多语言」）。另有三个随手查的页面：工具箱（常用计算器）、符号速查、术语表。⌘K 搜索全站。学习进度默认存在浏览器本地；登录后同步到云端，换设备、清缓存都不会丢。账号是 Jim 各站点共用的一套（用户名 + 密码）。
+英文版在 `/en/` 下（<https://ohmwork.linjiejim.com/en>），写法见 `docs/AUTHORING.md` 的「多语言」。另有三个随手查的页面：工具箱（常用计算器）、符号速查、术语表。⌘K 搜索全站。学习进度默认存在浏览器本地；登录后同步到云端，换设备、清缓存都不会丢。账号是 Jim 各站点共用的一套（用户名 + 密码）。
 
 ## 结构
 
