@@ -2,6 +2,8 @@
 
 本地运行、检查、截图、部署和目录结构。写课和写交互组件看 [AUTHORING.md](AUTHORING.md)，设计系统的用法和例外看 [DESIGN.md](DESIGN.md)。
 
+技术栈：Vite、React 19、TypeScript、Tailwind CSS v4、MDX、KaTeX、three.js、jim-uiux。
+
 ## 运行
 
 ```bash
@@ -27,15 +29,19 @@ npm test           # 课程冒烟测试（中英文）+ 立体视图 + 设计守
 
 ## 截图
 
-### README 的截图
+### README 的封面和动图
 
 ```bash
-node scripts/readme-shots.mjs                    # 全部，写进 docs/images/
-node scripts/readme-shots.mjs board-uno          # 只拍名字里带这个的
-SHOTS_DEV_URL=https://ohmwork.linjiejim.com node scripts/readme-shots.mjs   # 拍线上的
+node scripts/readme-media.mjs                    # 封面和动图，中英文 × 浅色深色，共 8 个文件，写进 docs/images/
+node scripts/readme-media.mjs demo-zh            # 只做名字里带这个的
+SHOTS_DEV_URL=https://ohmwork.linjiejim.com node scripts/readme-media.mjs   # 拍线上的
 ```
 
-用本机装的 Chrome（playwright-core），浅色、中文、减少动态效果（立体视图的镜头直接停在终点）、2 倍像素。默认拍 `http://localhost:5273`，开着开发服务器再跑。界面改了、加了新的立体视图，重拍一次。
+- **封面** `cover-<语言>-<主题>.png`：1280 × 640 的 HTML 模板，左边名字和标语，右边是真页面截下来的立体 Uno。比例 2:1，也能直接当仓库的社交预览图（Settings → Social preview，要手动上传）。
+- **动图** `demo-<语言>-<主题>.gif`：「用正弦波拼出一个波形」实验，谐波滑块从 1 拖到 25 再回来。每个取值截一帧，ffmpeg 用 64 色调色板压成 GIF，每张 500 KB 上下；要装 ffmpeg（`brew install ffmpeg`）。
+- 背景用 GitHub 页面本身的颜色（浅色 `#ffffff`、深色 `#0d1117`），README 里用 `<picture>` 按读者的主题挑一张，图没有边。
+
+用本机装的 Chrome（playwright-core），减少动态效果（立体视图的镜头直接停在终点）、1.5 倍像素。默认拍 `http://localhost:5273`，开着开发服务器再跑。首页、Uno 的立体板子或傅里叶实验的界面改了，重跑一次。
 
 ### PR 里的截图和录屏
 

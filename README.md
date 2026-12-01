@@ -1,128 +1,45 @@
-# Ohmwork
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/cover-zh-dark.png">
+  <img alt="Ohmwork：动手拨一拨，电路就看懂了。右边是课里能拖着转的立体 Arduino Uno" src="docs/images/cover-zh-light.png">
+</picture>
 
-交互式电子电路学堂：每个概念配一个能拖、能调、会动的小实验。从电压电流讲到半导体、单片机、传感器、射频和 PCB 设计，最后拿三块真实的开源开发板一块一块拆开读。零基础可以按顺序学，有经验的人可以按章节回来温习。
+交互式电子电路课：每个概念配一个能拖、能调的小实验。57 节课，从欧姆定律讲到射频和 PCB 设计，最后拆三块真实的开源开发板。不用注册，手机上也能学。
 
-![Ohmwork 首页：拖动电压滑块，电路里的电流数值、欧姆定律算式和伏安特性曲线同时变化](docs/images/home-desktop.png)
+**[开始学 →](https://ohmwork.linjiejim.com)** · [English](README.en.md)
 
-**在线体验：<https://ohmwork.linjiejim.com>** · [内容](#内容) · [开发文档](docs/DEVELOPMENT.md) · [更新记录](https://github.com/linjiejim/ohmwork/releases) · [English](README.en.md)
+- **能拖的实验**：改一个参数，算式、曲线、波形一起变
+- **一分钟动画讲解**，每节课配几道小题
+- **立体视图**：天线方向图、电磁波、整块开发板，拖着转
+- **随手查**：12 个计算器、符号速查、术语表
 
-## 为什么做这个
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/demo-zh-dark.gif">
+    <img alt="用正弦波拼出方波：谐波滑块从 1 拖到 25，合成波形一步步逼近方波，频谱里的柱子一根根亮起来" src="docs/images/demo-zh-light.gif" width="600">
+  </picture>
+</p>
 
-学电路的时候，通常只有两种材料：
+## 课程大纲
 
-- **教材**：图是静态的。「电压像水压，电流像水流」——读起来都对，但脑子里没有画面，也说不清改一个量另外两个会怎么动。
-- **仿真软件**：能算得很准，但先要会搭网表、选模型、看波形，门槛落在「学电路」之前。
+五个阶段、13 章、57 节课，点章节名直接打开：
 
-中间那块地方是空的：**想拨一下、马上看到反应，但不想先成为工程师。**
-
-Ohmwork 就是填这块的。每个概念配一个能动手的模型：拖电压滑块，电流数值、欧姆定律算式和伏安曲线一起变；讲 RC 滤波给一条能改频率的曲线；讲时序给能对拍的波形图；讲天线、频谱、电磁波，可以把图转成立体的看。电路图都是自己画的 SVG，公式用 KaTeX 排，不嵌图片，缩放都清楚。
-
-## 一节课里有什么
-
-- **一分钟的配音动画讲解**：57 节课每节开头一段，先把要点讲一遍；有字幕和文字稿，也可以只看文字。
-- **能拖的实验**：滑块、开关、波形，改一个参数全页联动。不是截图也不是嵌视频。
-- **算出来的，不是编的**：图上标的数值由组件里的公式实时算出来，和正文里的算例对得上。
-- **随堂小题**：每节课至少两道选择题，答完给解释。
-- **一节十分钟**：难度（入门 / 基础 / 进阶）和预估时长标在目录里，按顺序学或跳着查都行。
-- **手机上也能拖**：实验的滑块停靠在图下面，拖的时候图和控件在同一屏。
-- **中英文**：全部课程、工具和速查都有英文版（<https://ohmwork.linjiejim.com/en>），动画讲解目前只有中文配音。
-
-![课程页：左边是目录和进度，正文开头是一分钟的动画讲解，右边是本页目录](docs/images/lesson-page.png)
-
-<table>
-  <tr>
-    <td width="62%"><img src="docs/images/lab-rc-filter.png" alt="RC 滤波器实验台：拖动电阻、电容和输入频率，波特图、截止频率和输出波形跟着变"></td>
-    <td width="38%"><img src="docs/images/lab-mobile.png" alt="手机上的欧姆定律实验台：电路、伏安曲线和滑块在同一屏"></td>
-  </tr>
-  <tr>
-    <td>RC 滤波器：拖电阻、电容和输入频率，低通、高通随时切，波特图、截止频率和输出波形一起变</td>
-    <td>手机上：滑块停靠在图下面</td>
-  </tr>
-</table>
-
-## 立体视图
-
-第三维本身就是要教的东西时，实验的标题栏多一个「平面 / 立体」切换：拖动旋转，开场先从和平面图一样的角度看，再转到斜侧。立体图按需下载，不拖慢课程本身。
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/solid-antenna.png" alt="偶极子天线的立体方向图：切掉四分之一，切面就是平面极坐标图"></td>
-    <td width="50%"><img src="docs/images/solid-spectrum.png" alt="方波的各次谐波沿频率轴排开，最前面是它们的和"></td>
-  </tr>
-  <tr>
-    <td><b>天线</b>：方向图是个套在天线上的「甜甜圈」，切掉四分之一，切面就是平面方向图；拉长天线看它压扁、长旁瓣、主瓣裂开</td>
-    <td><b>频谱</b>：各次谐波沿频率轴排开，正面看是叠加出的波形，转到侧面就是频谱</td>
-  </tr>
-  <tr>
-    <td><img src="docs/images/solid-em-wave.png" alt="电磁波：电场和磁场两组箭头互相垂直，沿前进方向传播"></td>
-    <td><img src="docs/images/solid-return-path.png" alt="回流路径：顶层信号线和地平面拉开，开槽后回流绕路"></td>
-  </tr>
-  <tr>
-    <td><b>电磁波</b>：电场竖着振、磁场横着振，两两垂直地往前跑；拖频率看一米里装得下几个波</td>
-    <td><b>回流路径</b>：顶层和地平面拉开，高频回流贴在信号线正下方，地平面开槽就绕路</td>
-  </tr>
-</table>
-
-还有一个是运动传感器：一块能转着看的电路板，重力分到加速度计的 X、Z 两根轴上。
-
-## 拆板子
-
-最后一栏拿公开设计文件的开源开发板（Arduino Uno、Raspberry Pi Pico、ESP32-DevKitC），按功能一块一块拆开读：先猜，再一步步读图，再动手试，最后到官方原理图上找到同一块。
-
-![分步读图：按「下一步」，相关的元件亮起来，旁边一句话说它为什么在那儿](docs/images/teardown-walk.png)
-
-每课开头的整板框图也能切到「立体」：一块照厂家设计文件搭出来的真板子。点下面一块，相机飞过去，其余元件变成半透明，电从哪进来、走到哪去就亮起来；点元件，下面说它是什么、干什么。灯也会亮：Uno 的 ON 灯常亮，L 灯照出厂的 Blink 一闪一闪。
-
-![Arduino Uno 的立体板子，「电源」一块：DC 插座、USB、稳压器、比较器和保险丝亮着，5 V 的铜线发光](docs/images/board-uno.png)
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/images/board-pico.png" alt="Raspberry Pi Pico 的立体板子，「电源」一块：电从 USB 经 D1、升降压芯片到 RP2040"></td>
-    <td width="50%"><img src="docs/images/board-esp32.png" alt="ESP32-DevKitC 的立体板子：黑色电路板、WROOM-32E 模组、朝下的排针"></td>
-  </tr>
-  <tr>
-    <td><b>Raspberry Pi Pico</b>：照官方 STEP 模型搭，邮票孔、BOOTSEL、RP2040 都在原位；电走的路画成元件之间的弧线</td>
-    <td><b>ESP32-DevKitC</b>：照乐鑫的 PCB 版图搭，焊盘、走线、两面丝印都在原位，模组的天线伸出板外</td>
-  </tr>
-</table>
-
-Uno 用的是 Arduino 的官方板图文件，每条走线、每个过孔、铺铜和丝印都在原来的位置，点亮的就是真实的铜线。数据怎么从设计文件里取出来，见[开发文档](docs/DEVELOPMENT.md#立体板子的数据)。
-
-## 随手查
-
-- **工具箱**：12 个常用计算器（电阻色环、LED 限流电阻、分压器、RC 截止频率、LC 谐振、分贝换算、频率与波长、555 振荡……），每个都链回讲它的那节课。
-- **符号速查**：常见原理图符号，国标、美标两种画法对照。
-- **术语表**：中英文术语对照，大多能一点跳到讲它的课。
-- **⌘K 搜索**：课程、页面、工具、术语一起搜，中英文都行。
-
-![工具箱：LED 限流电阻，填电源电压、压降和目标电流，算出阻值、标准值、实际电流和功耗](docs/images/tools.png)
-
-## 内容
-
-五部分、13 章、57 节课，目录在 `src/curriculum/curriculum.ts`：
-
-1. **电路基础**：电的基础、基本元件、交流与信号
-2. **半导体与模拟电路**：半导体器件、模拟电路、电源
-3. **数字、单片机与传感器**：数字电路、单片机与通信接口、传感器
-4. **无线与设计实战**：射频与无线、读懂原理图、电路与 PCB 设计
-5. **拆板子**：Arduino Uno、Raspberry Pi Pico、ESP32-DevKitC
-
-学习进度默认存在浏览器本地，不用注册。想换设备接着学，可以登录（用户名 + 密码，Jim 各门课共用一套账号），进度同步到云端。
+| 阶段 | 讲什么 | 章节 |
+| --- | --- | --- |
+| **电路基础** | 电是什么，电路怎么算，常见元件怎么用 | [电的基础](https://ohmwork.linjiejim.com/learn/basics) · [基本元件](https://ohmwork.linjiejim.com/learn/components) · [交流与信号](https://ohmwork.linjiejim.com/learn/ac-signals) |
+| **半导体与模拟电路** | 开关、放大、稳压 | [半导体器件](https://ohmwork.linjiejim.com/learn/semiconductors) · [模拟电路](https://ohmwork.linjiejim.com/learn/analog) · [电源](https://ohmwork.linjiejim.com/learn/power) |
+| **数字、单片机与传感器** | 从 0 和 1 到一个能感知世界的系统 | [数字电路](https://ohmwork.linjiejim.com/learn/digital) · [单片机与通信接口](https://ohmwork.linjiejim.com/learn/mcu) · [传感器](https://ohmwork.linjiejim.com/learn/sensors) |
+| **无线与设计实战** | 射频入门，再画原理图、做板子 | [射频与无线](https://ohmwork.linjiejim.com/learn/rf) · [读懂原理图](https://ohmwork.linjiejim.com/learn/schematics) · [电路与 PCB 设计](https://ohmwork.linjiejim.com/learn/design) |
+| **拆板子** | 真实的开源开发板，按功能一块一块读 | [Arduino Uno](https://ohmwork.linjiejim.com/learn/boards/arduino-uno) · [Raspberry Pi Pico](https://ohmwork.linjiejim.com/learn/boards/raspberry-pi-pico) · [ESP32-DevKitC](https://ohmwork.linjiejim.com/learn/boards/esp32-devkitc) |
 
 ## 本地运行
 
 ```bash
 npm install
-npm run dev      # http://localhost:5273，英文在 /en/ 下
-npm test
+npm run dev    # http://localhost:5273
 ```
 
-- [开发文档](docs/DEVELOPMENT.md)：联调登录、各种检查、截图脚本、部署、立体板子的数据、目录结构、加一节课。
-- [课程编写规范](docs/AUTHORING.md)：怎么写一节课、交互组件、立体视图、动画讲解、拆板子、多语言。
-- [设计](docs/DESIGN.md)：设计系统的用法和例外。
-
-技术栈：Vite、React 19、TypeScript、Tailwind CSS v4、MDX、KaTeX、three.js、jim-uiux。
+[开发文档](docs/DEVELOPMENT.md) · [课程编写规范](docs/AUTHORING.md) · [设计](docs/DESIGN.md)
 
 ## 许可
 
-[MIT](LICENSE)。课程文字与插图同样按 MIT 授权，欢迎转载和改写，注明来源即可。例外：「拆板子」里改绘自他人设计的部分沿用原来的许可，写在各课末尾的「图从哪来」：Arduino Uno 一课的电路图和立体板子按 CC BY-SA 4.0；Pico 的设计文件由 Raspberry Pi 公开发布，没有限制；ESP32-DevKitC 的原图没有写明许可证，只引用、不转载。
+[MIT](LICENSE)。拆板子里改绘自厂家设计的部分沿用原来的许可，写在各课末尾的「图从哪来」。
