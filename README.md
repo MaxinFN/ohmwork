@@ -31,6 +31,11 @@
 | **无线与设计实战** | 射频入门，再画原理图、做板子 | [射频与无线](https://ohmwork.linjiejim.com/learn/rf) · [读懂原理图](https://ohmwork.linjiejim.com/learn/schematics) · [电路与 PCB 设计](https://ohmwork.linjiejim.com/learn/design) |
 | **拆板子** | 真实的开源开发板，按功能一块一块读 | [Arduino Uno](https://ohmwork.linjiejim.com/learn/boards/arduino-uno) · [Raspberry Pi Pico](https://ohmwork.linjiejim.com/learn/boards/raspberry-pi-pico) · [ESP32-DevKitC](https://ohmwork.linjiejim.com/learn/boards/esp32-devkitc) |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-zh-dark.png">
+  <img alt="Ohmwork 首页：左边侧栏按阶段列出全部章节和学习进度，右边是标语和欧姆定律实验台" src="docs/images/home-zh-light.png">
+</picture>
+
 ## 本地运行
 
 ```bash

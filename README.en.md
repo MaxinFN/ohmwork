@@ -31,6 +31,11 @@ Five stages, 13 chapters, 57 lessons. Each chapter name opens it:
 | **Wireless and real design** | A first look at RF, then a schematic and a board of your own | [RF and wireless](https://ohmwork.linjiejim.com/en/learn/rf) · [Reading schematics](https://ohmwork.linjiejim.com/en/learn/schematics) · [Circuit and PCB design](https://ohmwork.linjiejim.com/en/learn/design) |
 | **Teardowns** | Real open-source boards, read block by block | [Arduino Uno](https://ohmwork.linjiejim.com/en/learn/boards/arduino-uno) · [Raspberry Pi Pico](https://ohmwork.linjiejim.com/en/learn/boards/raspberry-pi-pico) · [ESP32-DevKitC](https://ohmwork.linjiejim.com/en/learn/boards/esp32-devkitc) |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-en-dark.png">
+  <img alt="The Ohmwork home page: the sidebar lists every chapter by stage with your progress; on the right, the headline and the Ohm's law bench" src="docs/images/home-en-light.png">
+</picture>
+
 ## Run it
 
 ```bash
