@@ -1,10 +1,10 @@
 # Ohmwork
 
-交互式电子电路学堂：每个概念配一个能拖、能调、会动的小实验。从电压电流讲到传感器、射频和 PCB 设计，零基础可以按顺序学，有经验的人可以按章节回来温习。
+交互式电子电路学堂：每个概念配一个能拖、能调、会动的小实验。从电压电流讲到半导体、单片机、传感器、射频和 PCB 设计，最后拿三块真实的开源开发板一块一块拆开读。零基础可以按顺序学，有经验的人可以按章节回来温习。
 
 ![Ohmwork 首页：拖动电压滑块，电路里的电流数值、欧姆定律算式和伏安特性曲线同时变化](docs/images/home-desktop.png)
 
-**在线体验：<https://ohmwork.linjiejim.com>** · [课程内容](#内容) · [自己加一节课](#加一节课) · [更新记录](https://github.com/linjiejim/ohmwork/releases) · [English](README.en.md)
+**在线体验：<https://ohmwork.linjiejim.com>** · [内容](#内容) · [开发文档](docs/DEVELOPMENT.md) · [更新记录](https://github.com/linjiejim/ohmwork/releases) · [English](README.en.md)
 
 ## 为什么做这个
 
@@ -15,100 +15,114 @@
 
 中间那块地方是空的：**想拨一下、马上看到反应，但不想先成为工程师。**
 
-Ohmwork 就是填这块的。每个概念配一个能动手的模型：拖电压滑块，电流数值、欧姆定律算式和伏安曲线一起变；讲 RC 滤波给一条能改频率的曲线；讲时序给能对拍的波形图。电路图都是自己画的 SVG，公式用 KaTeX 排，不嵌图片，缩放都清楚。
+Ohmwork 就是填这块的。每个概念配一个能动手的模型：拖电压滑块，电流数值、欧姆定律算式和伏安曲线一起变；讲 RC 滤波给一条能改频率的曲线；讲时序给能对拍的波形图；讲天线、频谱、电磁波，可以把图转成立体的看。电路图都是自己画的 SVG，公式用 KaTeX 排，不嵌图片，缩放都清楚。
 
-## 每节课长什么样
+## 一节课里有什么
 
-- **能拖的仿真**：滑块、开关、波形，改一个参数全页联动，不是截图也不是嵌视频。
-- **一分多钟的配音动画讲解**：每节课开头一段，配文字稿，也可以只看文字。
-- **算出来的，不是编的**：数值由组件里的公式实时计算，图上标的就是算出来的值。
-- **一节十分钟**：难度（入门 / 基础 / 进阶）和预估时长标在目录里，按章节顺序学或跳着查都行。
-- **拆真板子**：「拆板子」一栏拿 Arduino Uno、Raspberry Pi Pico、ESP32-DevKitC 的公开原理图，一块一块读懂一整块板子。
+- **一分钟的配音动画讲解**：57 节课每节开头一段，先把要点讲一遍；有字幕和文字稿，也可以只看文字。
+- **能拖的实验**：滑块、开关、波形，改一个参数全页联动。不是截图也不是嵌视频。
+- **算出来的，不是编的**：图上标的数值由组件里的公式实时算出来，和正文里的算例对得上。
+- **随堂小题**：每节课至少两道选择题，答完给解释。
+- **一节十分钟**：难度（入门 / 基础 / 进阶）和预估时长标在目录里，按顺序学或跳着查都行。
 - **手机上也能拖**：实验的滑块停靠在图下面，拖的时候图和控件在同一屏。
+- **中英文**：全部课程、工具和速查都有英文版（<https://ohmwork.linjiejim.com/en>），动画讲解目前只有中文配音。
 
-<img src="docs/images/home-mobile.png" alt="手机上的 Ohmwork" width="320">
+![课程页：左边是目录和进度，正文开头是一分钟的动画讲解，右边是本页目录](docs/images/lesson-page.png)
 
-## 运行
+<table>
+  <tr>
+    <td width="62%"><img src="docs/images/lab-rc-filter.png" alt="RC 滤波器实验台：拖动电阻、电容和输入频率，波特图、截止频率和输出波形跟着变"></td>
+    <td width="38%"><img src="docs/images/lab-mobile.png" alt="手机上的欧姆定律实验台：电路、伏安曲线和滑块在同一屏"></td>
+  </tr>
+  <tr>
+    <td>RC 滤波器：拖电阻、电容和输入频率，低通、高通随时切，波特图、截止频率和输出波形一起变</td>
+    <td>手机上：滑块停靠在图下面</td>
+  </tr>
+</table>
 
-```bash
-npm install
-npm run dev           # http://localhost:5273，纯本地，不连账号服务
-npm run dev:account   # 同上，再起一个本地账号中心 http://127.0.0.1:8787 并连上它，联调登录和进度同步用
-```
+## 立体视图
 
-`dev:account` 用的是 [jim-learn](https://github.com/linjiejim/jim-learn) 带的 `jim-learn-account`：Node 22 内置 SQLite 直接运行，自动建表，数据存在 `.account.sqlite`。
+第三维本身就是要教的东西时，实验的标题栏多一个「平面 / 立体」切换：拖动旋转，开场先从和平面图一样的角度看，再转到斜侧。立体图按需下载，不拖慢课程本身。
 
-```bash
-npm run build      # 类型检查 + 打包到 dist/
-npm test           # 课程冒烟测试 + 设计守卫 + 账号与同步测试
-```
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/solid-antenna.png" alt="偶极子天线的立体方向图：切掉四分之一，切面就是平面极坐标图"></td>
+    <td width="50%"><img src="docs/images/solid-spectrum.png" alt="方波的各次谐波沿频率轴排开，最前面是它们的和"></td>
+  </tr>
+  <tr>
+    <td><b>天线</b>：方向图是个套在天线上的「甜甜圈」，切掉四分之一，切面就是平面方向图；拉长天线看它压扁、长旁瓣、主瓣裂开</td>
+    <td><b>频谱</b>：各次谐波沿频率轴排开，正面看是叠加出的波形，转到侧面就是频谱</td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/solid-em-wave.png" alt="电磁波：电场和磁场两组箭头互相垂直，沿前进方向传播"></td>
+    <td><img src="docs/images/solid-return-path.png" alt="回流路径：顶层信号线和地平面拉开，开槽后回流绕路"></td>
+  </tr>
+  <tr>
+    <td><b>电磁波</b>：电场竖着振、磁场横着振，两两垂直地往前跑；拖频率看一米里装得下几个波</td>
+    <td><b>回流路径</b>：顶层和地平面拉开，高频回流贴在信号线正下方，地平面开槽就绕路</td>
+  </tr>
+</table>
 
-版面检查（文字重叠、出界、横向溢出）在浏览器里跑：开着开发服务器，在控制台执行
-`(await import("/scripts/audit-layout.js")).audit()`，桌面和手机宽度各跑一次。
+还有一个是运动传感器：一块能转着看的电路板，重力分到加速度计的 X、Z 两根轴上。
 
-### PR 里的截图和录屏
+## 拆板子
 
-```bash
-node scripts/pr-assets.mjs 5 login.png account.png   # 5 是 PR 号；还没开 PR 就写 draft
-```
+最后一栏拿公开设计文件的开源开发板（Arduino Uno、Raspberry Pi Pico、ESP32-DevKitC），按功能一块一块拆开读：先猜，再一步步读图，再动手试，最后到官方原理图上找到同一块。
 
-脚本把文件提交到本仓库的 `refs/pr-assets/pr-5`，在标准输出打印一段 markdown，直接贴进 PR 描述：竖图 240 宽每行三张，横图 460 宽每行两张，文件名当图注。链接钉在提交 SHA 上，之后再传也不会失效。
+![分步读图：按「下一步」，相关的元件亮起来，旁边一句话说它为什么在那儿](docs/images/teardown-walk.png)
 
-- 这个 ref 不在 `refs/heads` 下，`git clone`、`git fetch` 默认都不拉，仓库不会因为截图变大（`git clone --mirror` 会拉）。工作区和暂存区不受影响。
-- 支持 png / jpg / webp / gif / mp4 / mov，单个文件不超过 50 MB。视频会用 ffmpeg 转成 GIF 内嵌（`brew install ffmpeg`），另附原片链接；没装 ffmpeg 就只有链接。
-- **传上去就永久公开**：任何人拿到链接都能打开，旧的 ref 不清理，删掉也不保证马上打不开。截图里不能有真实用户的数据、密钥、token、本机路径。
-- 要有本仓库的推送权限。从 fork 提 PR 的外部贡献者用不了，照旧把图拖进 GitHub 网页的输入框就行。
-- Claude 云端会话只能推 `refs/heads/*`：脚本被拒后会自动改推临时分支 `pr-assets-inbox/<PR号>-<随机>`，[PR assets inbox](.github/workflows/pr-assets-inbox.yml) 工作流把素材搬进 `refs/pr-assets/pr-<PR号>`，再删掉这个分支。打印出的链接推上去就能用，搬完以后也一直能用。
-- 想看一个 PR 传过哪些文件：`git fetch origin refs/pr-assets/pr-5 && git ls-tree -r --name-only FETCH_HEAD`。
+每课开头的整板框图也能切到「立体」：一块照厂家设计文件搭出来的真板子。点下面一块，相机飞过去，其余元件变成半透明，电从哪进来、走到哪去就亮起来；点元件，下面说它是什么、干什么。灯也会亮：Uno 的 ON 灯常亮，L 灯照出厂的 Blink 一闪一闪。
 
-## 部署
+![Arduino Uno 的立体板子，「电源」一块：DC 插座、USB、稳压器、比较器和保险丝亮着，5 V 的铜线发光](docs/images/board-uno.png)
 
-线上地址 https://ohmwork.linjiejim.com ，托管在 GitHub Pages。推送到 `main` 后，`.github/workflows/deploy.yml` 会先跑测试、打包，再发布；拉取请求只跑检查，不发布。
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/board-pico.png" alt="Raspberry Pi Pico 的立体板子，「电源」一块：电从 USB 经 D1、升降压芯片到 RP2040"></td>
+    <td width="50%"><img src="docs/images/board-esp32.png" alt="ESP32-DevKitC 的立体板子：黑色电路板、WROOM-32E 模组、朝下的排针"></td>
+  </tr>
+  <tr>
+    <td><b>Raspberry Pi Pico</b>：照官方 STEP 模型搭，邮票孔、BOOTSEL、RP2040 都在原位；电走的路画成元件之间的弧线</td>
+    <td><b>ESP32-DevKitC</b>：照乐鑫的 PCB 版图搭，焊盘、走线、两面丝印都在原位，模组的天线伸出板外</td>
+  </tr>
+</table>
 
-- **域名**：在仓库的 Pages 设置里绑定。DNS 在腾讯云 DNSPod，记录为 `CNAME ohmwork → linjiejim.github.io.`
-- **页面路由**：用的是路径式路由。打包时给每个页面（课程、章节、工具、速查）各写一份 HTML，带它自己的标题、描述和分享卡片，深层链接直接返回 200；另写 `404.html`（不进搜索）兜住其余地址，和 `sitemap.xml`。页面清单和文案在 `src/site/seo.ts`，加课不用另外登记。
-- **分享图**：首页用 `public/og.png`（1200 × 630，首页首屏截图）和 `public/apple-touch-icon.png`，由 `scripts/og-image.mjs` 生成，改了首页或品牌标记后开着开发服务器重跑一次。其余每个页面（课程、章节、工具、速查）各有一张卡片 `public/og/<页面路径>.png`，用同一个模板画：背景、品牌和版式共用，只换文字（章节、标题、摘要、难度和时长，来自 `src/site/seo.ts` 里每页的 `card`）。改了课名、摘要或加了课，跑 `node scripts/og-cards.mjs`，只重画变了的；不重画，`npm test` 会指出哪张过期了。改了模板本身，把 `seo.ts` 里的 `OG_TEMPLATE` 加一再跑 `--all`。
-- **可选的登录与进度同步**：用 Jim 各门课共用的账号中心 `https://account.jimlin.me`。账号服务、协议和这里用的客户端核心都在 [jim-learn](https://github.com/linjiejim/jim-learn) 仓库（原来的 `worker/` 已经搬过去），部署也在那边做；本仓库只有 `src/auth/`：界面、文案和进度的对接。构建时带 `VITE_ACCOUNT_BASE`（仓库 **Settings → Variables → Actions** 里设成 `https://account.jimlin.me`，`deploy.yml` 会读）才显示登录入口；没配就是纯本地模式。
+Uno 用的是 Arduino 的官方板图文件，每条走线、每个过孔、铺铜和丝印都在原来的位置，点亮的就是真实的铜线。数据怎么从设计文件里取出来，见[开发文档](docs/DEVELOPMENT.md#立体板子的数据)。
+
+## 随手查
+
+- **工具箱**：12 个常用计算器（电阻色环、LED 限流电阻、分压器、RC 截止频率、LC 谐振、分贝换算、频率与波长、555 振荡……），每个都链回讲它的那节课。
+- **符号速查**：常见原理图符号，国标、美标两种画法对照。
+- **术语表**：中英文术语对照，大多能一点跳到讲它的课。
+- **⌘K 搜索**：课程、页面、工具、术语一起搜，中英文都行。
+
+![工具箱：LED 限流电阻，填电源电压、压降和目标电流，算出阻值、标准值、实际电流和功耗](docs/images/tools.png)
 
 ## 内容
 
-四个阶段、12 章、54 节课，外加单独一栏「拆板子」，目录在 `src/curriculum/curriculum.ts`：
+五部分、13 章、57 节课，目录在 `src/curriculum/curriculum.ts`：
 
 1. **电路基础**：电的基础、基本元件、交流与信号
 2. **半导体与模拟电路**：半导体器件、模拟电路、电源
 3. **数字、单片机与传感器**：数字电路、单片机与通信接口、传感器
 4. **无线与设计实战**：射频与无线、读懂原理图、电路与 PCB 设计
-5. **拆板子**：拿公开原理图的开源开发板（Arduino Uno、Raspberry Pi Pico、ESP32-DevKitC），按功能一块一块拆开读：先猜，再一步步读图，再动手试，最后到官方原理图上找到它
+5. **拆板子**：Arduino Uno、Raspberry Pi Pico、ESP32-DevKitC
 
-英文版在 `/en/` 下（<https://ohmwork.linjiejim.com/en>），写法见 `docs/AUTHORING.md` 的「多语言」。另有三个随手查的页面：工具箱（常用计算器）、符号速查、术语表。⌘K 搜索全站。学习进度默认存在浏览器本地；登录后同步到云端，换设备、清缓存都不会丢。账号是 Jim 各站点共用的一套（用户名 + 密码）。
+学习进度默认存在浏览器本地，不用注册。想换设备接着学，可以登录（用户名 + 密码，Jim 各门课共用一套账号），进度同步到云端。
 
-## 结构
+## 本地运行
 
-```
-src/
-  auth/          可选登录与进度同步：jim-learn 客户端核心的界面、文案和进度对接
-  i18n/          语言：路径前缀、站点自己的中英文、组件取文字的 useCopy
-  curriculum/    课程目录和学习进度
-  content/       课程正文，<章>/<课>.mdx
-  widgets/       各章的交互组件，<章>/<组件>.tsx
-  lab/           交互工具包：Lab 外框、Plot 曲线图、Timing 时序图、Schematic 电路图与元件符号
-  mdx/           课程里能直接用的组件（Note、Tip、Warn、Figure、Quiz）
-  site/          站点外壳和页面（首页、章节页、课程页、工具箱、符号速查、术语表）
-  components/ui/ jim-uiux 设计系统组件
-  tests/         课程冒烟测试、设计守卫、账号与同步测试
-docs/
-  AUTHORING.md   怎么写一节课、怎么写交互组件
-  DESIGN.md      设计系统的用法和例外
+```bash
+npm install
+npm run dev      # http://localhost:5273，英文在 /en/ 下
+npm test
 ```
 
-## 加一节课
+- [开发文档](docs/DEVELOPMENT.md)：联调登录、各种检查、截图脚本、部署、立体板子的数据、目录结构、加一节课。
+- [课程编写规范](docs/AUTHORING.md)：怎么写一节课、交互组件、立体视图、动画讲解、拆板子、多语言。
+- [设计](docs/DESIGN.md)：设计系统的用法和例外。
 
-1. 在 `src/curriculum/curriculum.ts` 里登记标题、摘要、难度和时长。
-2. 写 `src/content/<章>/<课>.mdx`，交互组件放 `src/widgets/<章>/`。
-3. 照 `docs/AUTHORING.md` 的规范写，跑 `npm test`。
-
-技术栈：Vite、React 19、TypeScript、Tailwind CSS v4、MDX、KaTeX、jim-uiux。
+技术栈：Vite、React 19、TypeScript、Tailwind CSS v4、MDX、KaTeX、three.js、jim-uiux。
 
 ## 许可
 
-[MIT](LICENSE)。课程文字与插图同样按 MIT 授权，欢迎转载和改写，注明来源即可。例外：「拆板子」里改绘自他人原理图的电路图沿用原图的许可证，写在各课末尾（Arduino Uno 一课按 CC BY-SA 4.0）。
+[MIT](LICENSE)。课程文字与插图同样按 MIT 授权，欢迎转载和改写，注明来源即可。例外：「拆板子」里改绘自他人设计的部分沿用原来的许可，写在各课末尾的「图从哪来」：Arduino Uno 一课的电路图和立体板子按 CC BY-SA 4.0；Pico 的设计文件由 Raspberry Pi 公开发布，没有限制；ESP32-DevKitC 的原图没有写明许可证，只引用、不转载。
