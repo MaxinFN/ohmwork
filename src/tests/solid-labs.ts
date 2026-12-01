@@ -1,5 +1,8 @@
 import type * as React from "react"
 import { FourierLab } from "@/widgets/ac-signals/FourierLab"
+import { Esp32Map } from "@/widgets/boards/esp32/Map"
+import { PicoMap } from "@/widgets/boards/pico/Map"
+import { UnoMap } from "@/widgets/boards/uno/Map"
 import { ReturnPathLab } from "@/widgets/design/ReturnPathLab"
 import { DipolePatternLab } from "@/widgets/rf/DipolePatternLab"
 import { EmWaveLab } from "@/widgets/rf/EmWaveLab"
@@ -12,4 +15,7 @@ export const SOLID_LABS: [string, React.ComponentType][] = [
   ["EmWaveLab", EmWaveLab],
   ["TiltLab", TiltLab],
   ["ReturnPathLab", ReturnPathLab],
+  ["UnoMap", UnoMap],
+  ["PicoMap", PicoMap],
+  ["Esp32Map", Esp32Map],
 ]

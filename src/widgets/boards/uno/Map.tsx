@@ -1,5 +1,9 @@
 import { BoardMap, MapArrow, MapConnector } from "../kit"
 import { useCopy } from "@/i18n/react"
+import { lazySolid } from "@/lab"
+
+/** The board in 3D with its tour: its own chunk with three.js, fetched only when the reader asks for it. */
+const UnoSolid = lazySolid(() => import("./Solid"))
 
 /*
  * The UNO as five blocks plus its connectors. Canvas 600 × 300; every arrow runs straight or turns at a right angle.
@@ -40,6 +44,7 @@ export function UnoMap() {
       width={600}
       height={300}
       label={t.label}
+      solid={UnoSolid}
       blocks={[
         { id: "power", name: b.power, part: "U1 · U5A · T1", x: 168, y: 14, w: 136, h: 100 },
         { id: "serial", name: b.serial, part: "U3 16U2", x: 168, y: 162, w: 136, h: 56 },

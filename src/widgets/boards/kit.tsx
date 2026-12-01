@@ -6,7 +6,8 @@ import { Callout } from "@/components/ui/callout"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { LESSONS, chapterText, lessonPath, lessonText } from "@/curriculum/curriculum"
 import { useCopy, useLocale, useLocalePath } from "@/i18n/react"
-import { ControlField, Lab, LabControls, LabNote, LabStage, Label, Schematic, trace, useRevealLit, type Pt } from "@/lab"
+import { ControlField, Lab, LabControls, LabNote, LabStage, Label, Schematic, Solid, ViewToggle, trace, useRevealLit, type LabView, type LazySolid, type Pt } from "@/lab"
+import type { TourProps } from "./three/BoardTour"
 import { Quiz } from "@/lab/Quiz"
 import { cn } from "@/lib/utils"
 
@@ -119,6 +120,7 @@ export function BoardMap({
   height,
   label,
   blocks,
+  solid,
   children,
 }: {
   board: string
@@ -128,14 +130,16 @@ export function BoardMap({
   height: number
   label: string
   blocks: MapBlock[]
+  /** The board in 3D with its tour (a lazily loaded <BoardTour>), offered by a 平面 / 立体 switch in the title bar. */
+  solid?: LazySolid<TourProps>
   children?: React.ReactNode
 }) {
   const t = useCopy(COPY)
   const seen = useSeenBlocks(board)
+  const [view, setView] = React.useState<LabView>("flat")
+  const BoardTour3D = solid
   const go = (id: string) => document.getElementById(anchor(id))?.scrollIntoView?.({ behavior: "smooth", block: "start" })
-  return (
-    <Lab title={title} hint={hint}>
-      <LabStage>
+  const diagram = (
         <Schematic width={width} height={height} label={label}>
           {children}
           {blocks.map((b) => {
@@ -169,6 +173,17 @@ export function BoardMap({
             )
           })}
         </Schematic>
+  )
+  return (
+    <Lab title={title} hint={hint} actions={solid && <ViewToggle value={view} onChange={setView} preload={solid.preload} />}>
+      <LabStage>
+        {BoardTour3D && view === "solid" ? (
+          <Solid flat={diagram}>
+            <BoardTour3D blocks={blocks.map(({ id, name }) => ({ id, name }))} go={go} />
+          </Solid>
+        ) : (
+          diagram
+        )}
       </LabStage>
       <LabNote tone={seen.length === blocks.length ? "good" : "neutral"}>
         <span className="tabular">{t.seen(blocks.filter((b) => seen.includes(b.id)).length, blocks.length)}</span>
