@@ -45,9 +45,10 @@ SDA may not move while SCL is high, with start and stop as the only two exceptio
 
 <Quiz
   question="Why must I²C's SDA and SCL have pull-up resistors?"
-  options={["Devices can only pull the lines low; the high level has to come from the resistors", "To limit the current and protect the pins", "To raise the transfer speed"]}
-  answer={0}
+  options={["To limit the current and protect the pins", "To raise the transfer speed", "Devices can only pull the lines low; the high level has to come from the resistors"]}
+  answer={2}
   explain="Both lines are open-drain outputs. Without pull-ups, the lines could never go high, and the bus couldn't work."
+  hints={["Limiting current isn't the main job; recall what an open-drain output can and can't do.", "The pull-up is actually what limits speed, since it charges the bus capacitance on each rising edge; what happens without it?", ""]}
 />
 
 ## Pull-up resistors and speed
@@ -82,9 +83,10 @@ The last one is worth working out: five modules, each with 4.7 kΩ, come to only
 
 <Quiz
   question="A sensor's datasheet gives its 7-bit address as 0x68. When the controller reads from it, what's the first byte on the bus?"
-  options={["0x68", "0xD0", "0xD1"]}
-  answer={2}
+  options={["0x68", "0xD1", "0xD0"]}
+  answer={1}
   explain="0x68 shifted left one bit is 0xD0, and a read ends with a 1, so it's 0xD1. A write is 0xD0."
+  hints={["0x68 is the bare 7-bit address; the first byte on the bus has 8 bits and must include the read/write bit.", "", "0xD0 is the shifted address ending in 0; check whether a read sets that bit to 0 or 1."]}
 />
 
 ## Summary
