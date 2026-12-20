@@ -272,6 +272,9 @@ function Plot({ t, b }: Pick<StageProps, "t" | "b">) {
       <T x={OX + 0.3 * XS} y={OY + 4.2} size={2.4} color={MUTED} o={enter(t, b.v03, 0.4) * fwdO} className="tabular">
         <M>0.3 V</M>
       </T>
+      <T x={22} y={22} size={2.6} color={MUTED} o={span(t, b.v07 + 0.3, b.rev - 0.2, 0.3, 0.3)}>
+        小电流时的估算值
+      </T>
       <T x={26} y={33.5} size={2.6} color={MUTED} o={enter(t, b.rev, 0.4)}>
         反向
       </T>
@@ -406,7 +409,7 @@ function Uses({ t, b, rise }: StageProps & { rise: (at: number, d?: number) => n
     { x: 14, name: "整流", note: "只放一个方向", at: b.u1 },
     { x: 38, name: "防反接", note: "电池插反就截止", at: b.u2 },
     { x: 62, name: "续流", note: "给线圈电流绕路", at: b.u3 },
-    { x: 86, name: "钳位", note: "把信号限在电源内", at: b.u4 },
+    { x: 86, name: "钳位", note: "把信号限在电源附近", at: b.u4 },
   ]
   return (
     <>
